@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c2230">
+<title>The Crown Caper</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="The Crown Caper: a 3D sneaking game at the Tower of London"></canvas>
+<div id="caught-flash" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="objective" class="panel" role="status" aria-live="polite">
+    <span class="label">Mission</span>
+    <span id="objective-text"></span>
+  </div>
+  <div id="pills">
+    <span id="status" class="pill visible">In the open</span>
+    <span id="noise" class="pill noise-silent">Noise: Silent</span>
+  </div>
+  <div id="henry" class="henry" hidden></div>
+  <div id="top-right">
+    <canvas id="minimap" aria-label="Map"></canvas>
+    <div id="meta"><span id="timer">0:00</span><span id="arrests">Arrests: 0</span></div>
+    <div id="top-buttons">
+      <button id="btn-sound" class="round" aria-label="Sound on">🔊</button>
+      <button id="btn-help" class="round" aria-label="Pause and how to play">II</button>
+    </div>
+  </div>
+  <div id="prompt" hidden></div>
+  <div id="lock-hint" hidden>Click the game to look around with the mouse · Esc to let go</div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="joy-base"><div id="joy-knob"></div></div>
+  <div id="touch-buttons">
+    <button id="btn-action" class="tbtn action" hidden>Action</button>
+    <button id="btn-run" class="tbtn">Run</button>
+    <button id="btn-crouch" class="tbtn" aria-pressed="false">Crouch</button>
+  </div>
+</div>
+
+<section id="start" class="overlay">
+  <div class="card">
+    <p class="kicker">A sneaky adventure at the Tower of London</p>
+    <h1>The Crown Caper</h1>
+    <p class="lead">King Henry VIII has borrowed the Crown and nodded off on his throne. Sneak past the castle guards, pinch the crown from under his nose, and escape without being caught.</p>
+    <ul class="rules">
+      <li><b>Hide:</b> crouch next to barrels, crates or straw bales and keep still.</li>
+      <li><b>Stay quiet:</b> running is loud, walking is quiet, crouching is silent.</li>
+      <li><b>Henry:</b> move while he snores, freeze when he stirs.</li>
+    </ul>
+    <div id="start-controls-keys" class="controls"><kbd>W A S D</kbd> move · <kbd>Shift</kbd> run · <kbd>C</kbd> crouch · <kbd>E</kbd> action · click the game, then move the mouse to look</div>
+    <div id="start-controls-touch" class="controls" hidden>Left thumb: move · drag on the right: look · buttons: Crouch, Run, Action</div>
+    <button id="btn-start" class="primary" disabled>Start the caper</button>
+    <div id="load-track"><div id="load-bar"></div></div>
+    <p id="loading">Building the Tower...</p>
+    <p id="start-best" class="small"></p>
+  </div>
+</section>
+
+<section id="help" class="overlay" hidden>
+  <div class="card">
+    <h2>Paused</h2>
+    <ul class="rules">
+      <li>White cones on the ground show what each guard can see. They turn yellow, then red, as a guard gets suspicious.</li>
+      <li>Crouch beside cover and stay still to become <b>Hidden</b>. Guards walk right past you.</li>
+      <li>Running makes noise. Guards come to check noises, and so do the ravens' squawks.</li>
+      <li>In the throne room, watch the banner at the top: move on <b>snoring</b>, freeze on <b>awake</b>. Pillars block Henry's view.</li>
+      <li>If you're caught, you restart from the last checkpoint.</li>
+    </ul>
+    <button id="help-close" class="primary">Carry on</button>
+  </div>
+</section>
+
+<section id="arrested" class="overlay dim" hidden>
+  <div class="card">
+    <h2>Arrested!</h2>
+    <p id="arrested-text"></p>
+    <p id="arrested-count" class="small"></p>
+    <button id="btn-retry" class="primary">Try again</button>
+  </div>
+</section>
+
+<section id="win" class="overlay" hidden>
+  <div class="card">
+    <p class="kicker">Caper complete</p>
+    <h2>You escaped with the crown!</h2>
+    <p id="win-stars" class="stars"></p>
+    <p id="win-text"></p>
+    <p id="win-best" class="small"></p>
+    <button id="btn-again" class="primary">Play again</button>
+  </div>
+</section>
+
+<noscript><p class="noscript">This game needs JavaScript turned on.</p></noscript>
+<footer id="credits">Characters and castle pieces: KayKit by Kay Lousberg (CC0)</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
